@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARNING</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #ff2222;
+    font-family: monospace;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+.warning {
+    font-size: 100px;
+    animation: pulse 1s infinite;
+}
+
+h1 {
+    font-size: 35px;
+    margin: 20px 0;
+    color: red;
+    text-shadow: 0 0 15px red;
+}
+
+.text {
+    color: #ff4444;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.progress-container {
+    width: 100%;
+    height: 25px;
+    border: 2px solid red;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.progress {
+    width: 0%;
+    height: 100%;
+    background: red;
+    box-shadow: 0 0 20px red;
+    transition: width 0.2s;
+}
+
+.counter {
+    margin-top: 15px;
+    font-size: 20px;
+}
+
+button {
+    background: #ff0000;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    font-size: 20px;
+    margin-top: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px red;
+}
+
+button:hover {
+    background: darkred;
+}
+
+.hidden {
+    display: none;
+}
+
+.final-message {
+    font-family: Arial, sans-serif;
+    font-size: 60px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 20px red;
+    animation: pulse 0.6s infinite alternate;
+}
+
+.small {
+    font-size: 18px;
+    color: #ff7777;
+    margin-top: 20px;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        text-shadow: 0 0 5px red;
+    }
+    100% {
+        transform: scale(1.1);
+        text-shadow: 0 0 40px red;
+    }
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+body.active {
+    animation: flicker 0.15s 5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+    <div class="warning">☠️</div>
+
+    <h1>WARNING!</h1>
+
+    <p class="text">
+        جاري فحص الجهاز...
+    </p>
+
+    <p class="text" id="status">
+        Initializing system...
+    </p>
+
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="counter" id="counter">
+        0%
+    </div>
+
+    <button id="start" onclick="startHack()">
+        اضغط هنا
+    </button>
+
+</div>
+
+<div class="container hidden" id="final">
+
+    <div class="warning">☠️</div>
+
+    <div class="final-message">
+        وش وشبيك 😂
+    </div>
+
+    <p class="small">
+        يا خو غير مزحة 😂❤️
+    </p>
+
+</div>
+
+<script>
+
+let started = false;
+
+function startHack() {
+
+    if (started) return;
+    started = true;
+
+    document.getElementById("start").style.display = "none";
+
+    const progress = document.getElementById("progress");
+    const counter = document.getElementById("counter");
+    const status = document.getElementById("status");
+
+    const messages = [
+        "Scanning system...",
+        "Analyzing files...",
+        "Checking connection...",
+        "Searching...",
+        "Almost done..."
+    ];
+
+    let percent = 0;
+
+    const interval = setInterval(() => {
+
+        percent += Math.floor(Math.random() * 8) + 3;
+
+        if (percent >= 100) {
+            percent = 100;
+        }
+
+        progress.style.width = percent + "%";
+        counter.innerText = percent + "%";
+
+        let index = Math.min(
+            Math.floor(percent / 20),
+            messages.length - 1
+        );
+
+        status.innerText = messages[index];
+
+        if (percent >= 100) {
+
+            clearInterval(interval);
+
+            setTimeout(() => {
+
+                document.body.classList.add("active");
+
+                document.getElementById("main").classList.add("hidden");
+
+                document.getElementById("final").classList.remove("hidden");
+
+            }, 1000);
+
+        }
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
